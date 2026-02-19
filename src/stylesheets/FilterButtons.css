@@ -1,0 +1,26 @@
+.filtros {
+  display: flex;
+  gap: 10px;
+}
+
+.filtro {
+  background: #1a1f2e;
+  border: 1px solid #2a2f3e;
+  border-radius: 20px;
+  color: #aaa;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filtro:hover {
+  background: #2a2f3e;
+  color: #fff;
+}
+
+.filtro.activo {
+  background: #e84545;
+  border-color: #e84545;
+  color: #ffffff;
+}

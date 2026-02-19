@@ -1,190 +1,64 @@
-import { useState } from "react";
-import "./App.css";
+import "./App.css"
+import { Header } from "./Components/Header"
+import { FilterButtons } from "./Components/FilterButtons"
+import { User } from "./Components/User"
 
-const EXTENSIONS = [
-  {
-    id: 1,
-    name: "DevLens",
-    desc: "Quickly inspect page layouts and visualize element boundaries.",
-    icon: "🔍",
-    bg: "#1e3a2f",
-    active: true,
-  },
-  {
-    id: 2,
-    name: "StyleSpy",
-    desc: "Instantly analyze and copy CSS from any webpage element.",
-    icon: "🎨",
-    bg: "#1e2e3a",
-    active: true,
-  },
-  {
-    id: 3,
-    name: "SpeedBoost",
-    desc: "Optimizes browser resource usage to accelerate page loading.",
-    icon: "⚡",
-    bg: "#3a2a1e",
-    active: false,
-  },
-  {
-    id: 4,
-    name: "JSONWizard",
-    desc: "Formats, validates, and prettifies JSON responses in-browser.",
-    icon: "🧙",
-    bg: "#2e1e3a",
-    active: true,
-  },
-  {
-    id: 5,
-    name: "TabMaster Pro",
-    desc: "Organizes browser tabs into groups and sessions.",
-    icon: "📁",
-    bg: "#1e2a3a",
-    active: true,
-  },
-  {
-    id: 6,
-    name: "ViewportBuddy",
-    desc: "Simulates various screen resolutions directly within the browser.",
-    icon: "📱",
-    bg: "#1e2e3a",
-    active: false,
-  },
-  {
-    id: 7,
-    name: "Markup Notes",
-    desc: "Enables annotation and notes directly onto webpages for collaborative debugging.",
-    icon: "📝",
-    bg: "#1e2a3a",
-    active: true,
-  },
-  {
-    id: 8,
-    name: "GridGuides",
-    desc: "Overlay customizable grids and alignment guides on any webpage.",
-    icon: "⊞",
-    bg: "#2a1e3a",
-    active: false,
-  },
-  {
-    id: 9,
-    name: "Palette Picker",
-    desc: "Instantly extracts color palettes from any webpage.",
-    icon: "🎨",
-    bg: "#1e3a35",
-    active: true,
-  },
-  {
-    id: 10,
-    name: "LinkChecker",
-    desc: "Scans and highlights broken links on any page.",
-    icon: "🔗",
-    bg: "#3a2e1e",
-    active: true,
-  },
-  {
-    id: 11,
-    name: "DOM Snapshot",
-    desc: "Capture and export DOM structures quickly.",
-    icon: "📸",
-    bg: "#1e2e3a",
-    active: false,
-  },
-  {
-    id: 12,
-    name: "ConsolePlus",
-    desc: "Enhanced developer console with advanced filtering and logging.",
-    icon: "💻",
-    bg: "#1e3a28",
-    active: true,
-  },
+import logoConsolePlus   from "./assets/logo-console-plus.svg";
+import logoDevLens       from "./assets/logo-devlens.svg";
+import logoDomSnapshot   from "./assets/logo-dom-snapshot.svg";
+import logoGridGuides    from "./assets/logo-grid-guides.svg";
+import logoJsonWizard    from "./assets/logo-json-wizard.svg";
+import logoLinkChecker   from "./assets/logo-link-checker.svg";
+import logoMarkupNotes   from "./assets/logo-markup-notes.svg";
+import logoPalettePicker from "./assets/logo-palette-picker.svg";
+import logoSpeedBoost    from "./assets/logo-speed-boost.svg";
+import logoStyleSpy      from "./assets/logo-style-spy.svg";
+import logoTabMasterPro  from "./assets/logo-tab-master-pro.svg";
+import logoViewportBuddy from "./assets/logo-viewport-buddy.svg";
+
+const extensions = [
+  { id: 1,  nombre: "DevLens",        imagen: logoDevLens,       descripcion: "Quickly inspect page layouts and visualize element boundaries.",    activo: true,  color: "blue"   },
+  { id: 2,  nombre: "StyleSpy",       imagen: logoStyleSpy,      descripcion: "Instantly analyze and copy CSS from any webpage element.",          activo: true,  color: "cyan"   },
+  { id: 3,  nombre: "SpeedBoost",     imagen: logoSpeedBoost,    descripcion: "Optimizes browser resource usage to accelerate page loading.",      activo: false, color: "pink"   },
+  { id: 4,  nombre: "JSONWizard",     imagen: logoJsonWizard,    descripcion: "Formats, validates, and prettifies JSON responses in-browser.",     activo: true,  color: "purple" },
+  { id: 5,  nombre: "TabMaster Pro",  imagen: logoTabMasterPro,  descripcion: "Organizes browser tabs into groups and sessions.",                  activo: true,  color: "purple" },
+  { id: 6,  nombre: "ViewportBuddy",  imagen: logoViewportBuddy, descripcion: "Simulates various screen resolutions directly within the browser.", activo: false, color: "blue"   },
+  { id: 7,  nombre: "Markup Notes",   imagen: logoMarkupNotes,   descripcion: "Enables annotation and notes directly onto webpages.",              activo: true,  color: "cyan"   },
+  { id: 8,  nombre: "GridGuides",     imagen: logoGridGuides,    descripcion: "Overlay customizable grids and alignment guides on any webpage.",   activo: false, color: "purple" },
+  { id: 9,  nombre: "Palette Picker", imagen: logoPalettePicker, descripcion: "Instantly extracts color palettes from any webpage.",               activo: true,  color: "green"  },
+  { id: 10, nombre: "LinkChecker",    imagen: logoLinkChecker,   descripcion: "Scans and highlights broken links on any page.",                    activo: true,  color: "pink"   },
+  { id: 11, nombre: "DOM Snapshot",   imagen: logoDomSnapshot,   descripcion: "Capture and export DOM structures quickly.",                        activo: false, color: "cyan"   },
+  { id: 12, nombre: "ConsolePlus",    imagen: logoConsolePlus,   descripcion: "Enhanced developer console with advanced filtering and logging.",   activo: true,  color: "green"  },
 ];
 
-function Toggle({ checked, onChange }) {
+function App() {
   return (
-    <label className="toggle">
-      <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="toggle-track" />
-      <span className="toggle-thumb" />
-    </label>
-  );
-}
+    <div className="app">
 
-export default function App() {
-  const [extensions, setExtensions] = useState(EXTENSIONS);
-  const [filter, setFilter] = useState("All");
-
-  const toggle = (id) =>
-    setExtensions((prev) =>
-      prev.map((e) => (e.id === id ? { ...e, active: !e.active } : e))
-    );
-
-  const remove = (id) =>
-    setExtensions((prev) => prev.filter((e) => e.id !== id));
-
-  const visible = extensions.filter((e) => {
-    if (filter === "Active") return e.active;
-    if (filter === "Inactive") return !e.active;
-    return true;
-  });
-
-  return (
-    <>
-      <nav className="navbar">
-        <div className="navbar-brand">
-          <div className="brand-icon">⊗</div>
-          Extensions
-        </div>
-        <button className="navbar-settings" title="Settings">
-          ⚙
-        </button>
-      </nav>
+      <Header />
 
       <main className="main">
         <div className="list-header">
-          <h1 className="list-title">Extensions List</h1>
-          <div className="filter-group">
-            {["All", "Active", "Inactive"].map((f) => (
-              <button
-                key={f}
-                className={`filter-btn ${filter === f ? "active" : ""}`}
-                onClick={() => setFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+          <h1>Extensions List</h1>
+          <FilterButtons />
         </div>
 
-        <div className="extensions-grid">
-          {visible.map((ext, i) => (
-            <div
-              className="ext-card"
+        <div className="grid">
+          {extensions.map((ext) => (
+            <User
               key={ext.id}
-              style={{ animationDelay: `${i * 0.05}s` }}
-            >
-              <div className="ext-info">
-                <div className="ext-icon" style={{ background: ext.bg }}>
-                  {ext.icon}
-                </div>
-                <div className="ext-text">
-                  <h3>{ext.name}</h3>
-                  <p>{ext.desc}</p>
-                </div>
-              </div>
-              <div className="ext-actions">
-                <button className="remove-btn" onClick={() => remove(ext.id)}>
-                  Remove
-                </button>
-                <Toggle
-                  checked={ext.active}
-                  onChange={() => toggle(ext.id)}
-                />
-              </div>
-            </div>
+              nombre={ext.nombre}
+              descripcion={ext.descripcion}
+              activo={ext.activo}
+              color={ext.color}
+              imagen={ext.imagen}
+            />
           ))}
         </div>
       </main>
-    </>
+
+    </div>
   );
 }
+
+export default App;
