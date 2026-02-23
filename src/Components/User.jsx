@@ -5,7 +5,6 @@ export const User = ({ nombre, descripcion, activo, color, imagen }) => {
     <div className={`card-container ${color}`}>
 
       <div className="card-top">
-        {/* Espacio para tu imagen — pon la ruta en la prop "imagen" desde App.jsx */}
         <div className="icon-box">
           {imagen ? (
             <img src={imagen} alt={nombre} className="icon-img" />

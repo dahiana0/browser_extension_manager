@@ -10,14 +10,14 @@
   min-height: 160px;
 }
 
-/* ── PARTE SUPERIOR: ícono + texto ── */
+
 .card-top {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
 
-/* Caja del ícono / imagen */
+
 .icon-box {
   width: 52px;
   height: 52px;
@@ -37,7 +37,7 @@
   border-radius: 12px;
 }
 
-/* Si no hay imagen se ve el cuadro vacío */
+
 .icon-placeholder {
   width: 100%;
   height: 100%;
@@ -45,7 +45,7 @@
   border-radius: 12px;
 }
 
-/* Texto */
+
 .card-info {
   display: flex;
   flex-direction: column;
@@ -64,7 +64,7 @@
   line-height: 1.5;
 }
 
-/* ── PARTE INFERIOR: Remove + Toggle ── */
+
 .card-footer {
   display: flex;
   align-items: center;
@@ -86,7 +86,7 @@
   border-color: #888;
 }
 
-/* ── TOGGLE ── */
+
 .toggle {
   width: 46px;
   height: 26px;
